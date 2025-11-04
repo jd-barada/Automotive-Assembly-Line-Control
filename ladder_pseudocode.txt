@@ -1,0 +1,73 @@
+AUTOMOTIVE ASSEMBLY LINE - Ladder Pseudocode (Convert to GX Works3 ladder)
+
+I/O mapping (example FX5U-32):
+Inputs:
+  X0 START
+  X1 STOP
+  X2 E-STOP
+  X3 PART_DETECT_LOAD (photoeye)
+  X4 PART_AT_S2 (limit/prox)
+  X5 TORQUE_OK (screwdriver)
+  X6 INSPECT_OK
+  X7 PART_AT_UNLOAD
+  X8 INDEX_SENSOR (encoder Z or index photoeye)
+  X9 SCREW_HOME
+  X10 GUARD_CLOSED
+Outputs:
+  Y0 CONVEYOR_RUN (VFD start)
+  Y1 CONVEYOR_INDEX_CMD (pulse)
+  Y2 CYL_S2_EXTEND (seat)
+  Y3 CYL_S2_RETRACT
+  Y4 GRIPPER_OPEN
+  Y5 GRIPPER_CLOSE
+  Y6 SCREW_START
+  Y7 SCREW_REVERSE / BRAKE
+  Y8 DIVERTER_REJECT
+  Y9 ALARM_BUZZER
+  Y10 STATUS_LED
+
+INTERNAL FLAGS / TIMERS / COUNTERS:
+  M0 SYSTEM_RUN_LATCH
+  M1 INDEX_REQUEST
+  M2 INDEX_IN_PROGRESS
+  M3 S2_SEATING_ACTIVE
+  M4 SCREW_ACTIVE
+  T0..T5 - timers
+  C0 - part counter
+  D0 - error code register
+
+----- Rung examples (text form) -----
+
+Rung 001 - Start/Stop/E-Stop latch
+|--[ X0 START ]--+--[/ X1 STOP ]--+--[/ X2 E-STOP ]--( M0 )--|
+|--[ M0 ]-----------------------------------------------|
+
+Rung 002 - Load detection sets Index Request
+|--[ M0 ]--[ X3 PART_DETECT_LOAD ]--( M1 INDEX_REQUEST )--|
+
+Rung 003 - Index conveyor until index sensor
+|--[ M1 INDEX_REQUEST ]--[/ M2 INDEX_IN_PROGRESS ]--( Y0 CONVEYOR_RUN )--|
+; Use encoder or X8 to detect arrival; when arrived set M2 and stop Y0
+
+Rung 004 - Seating station (S2)
+|--[ M2 INDEX_IN_PROGRESS ]--[ X4 PART_AT_S2 ]--( M3 S2_SEATING_ACTIVE )--|
+|--[ M3 S2_SEATING_ACTIVE ]--( Y2 CYL_EXTEND )--( TON T0 K200 )--|
+; After T0.DN -> retract cylinder Y3, reset M3, set next index request (M1)
+
+Rung 005 - Screw operation (S3)
+|--[ M2 INDEX_IN_PROGRESS ]--[ IN_ZONE_S3 ]--( M4 SCREW_ACTIVE )--|
+|--[ M4 SCREW_ACTIVE ]--( Y6 SCREW_START )--( TON T1 K5000 )--|
+; Monitor X5 TORQUE_OK: if X5 ON -> stop Y6, set SCREW_DONE flag; else if T1.DN -> increment retry counter C1; if C1>RETRY_LIMIT -> Y8 DIVERTER_REJECT & ALARM
+
+Rung 006 - Inspection and unload (S4)
+|--[ SCREW_DONE ]--( INDEX_TO_S4 )--|
+; At S4, check X6 INSPECT_OK -> if TRUE proceed to unload; else activate Y8 DIVERTER_REJECT
+
+Rung 007 - Error handling
+|--[ X2 E-STOP ]--( RST M0 )--( Y9 ALARM )--|
+|--[ / X10 GUARD_CLOSED ]--( ALARM )--|
+
+Notes:
+- Replace TON K values with appropriate seconds (K = 1s units or as PLC requires).
+- Use proper interlocks for safety: E-STOP should cut power via safety contactors and be logged in PLC.
+- Use edge detection (rising/falling) for index pulses, and ensure debouncing for mechanical sensors.

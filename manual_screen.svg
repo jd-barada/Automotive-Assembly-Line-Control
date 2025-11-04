@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <text x="20" y="40" font-size="20">Manual Control</text>
+  <g transform="translate(20,80)">
+    <rect x="0" y="0" width="220" height="50" rx="6" fill="#eee" stroke="#ccc"/>
+    <text x="10" y="32">Conveyor Toggle</text>
+    <rect x="240" y="0" width="220" height="50" rx="6" fill="#eee" stroke="#ccc"/>
+    <text x="250" y="32">Cylinder Extend</text>
+    <rect x="0" y="70" width="220" height="50" rx="6" fill="#eee" stroke="#ccc"/>
+    <text x="10" y="102">Cylinder Retract</text>
+    <rect x="240" y="70" width="220" height="50" rx="6" fill="#eee" stroke="#ccc"/>
+    <text x="250" y="102">Screw Start</text>
+  </g>
+</svg>

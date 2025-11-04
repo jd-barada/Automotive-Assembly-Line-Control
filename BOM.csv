@@ -1,0 +1,10 @@
+Item,Description,Qty,Example Part/Notes,Approx Price (INR)
+FX5U-32MT,Mitsubishi PLC CPU 32 I/O,1,Mitsubishi FX5U-32MT,45000
+GOT2000,Mitsubishi GOT2000 HMI 7 inch,1,GOT 7",25000
+Photoeye,Photoelectric sensor (Omron E3Z),4,Omron E3Z,1500
+Prox,Inductive proximity sensor,4,e.g. LJ12A3,500
+Cylinder,Double-acting pneumatic cylinder,2,φ16-φ25,1200
+Solenoid,5/2 Solenoid valve 24V,3,S56 or CKD,1800
+Screwdriver,Electric auto screwdriver with torque feedback,1,Industrial screwdriver,15000
+VFD,VFD for conveyor motor,1,Delta/Mitsubishi,8000
+PowerSupply,24V DC supply 5A,1,Meanwell or equivalent,1200

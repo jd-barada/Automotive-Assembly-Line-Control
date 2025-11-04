@@ -1,0 +1,66 @@
+; GX Works3 - Instruction-style program listing (pseudocode)
+; Adapt and paste into the instruction list or ladder editor. Addresses are examples for FX5U-32.
+
+; --- Symbols ---
+; X0: Start, X1: Stop, X2: E-Stop, X3: PartLoad, X4: PartAtS2, X5: TorqueOK, X6: InspectOK, X8: IndexSensor
+; Y0: ConveyorRun, Y2: CylS2Ext, Y3: CylS2Ret, Y6: ScrewStart, Y8: Diverter, Y9: Alarm
+
+; Rung 000: Start/Stop latch
+LD X0
+ANDN X1
+ANDN X2
+OR M0
+OUT M0
+
+; Rung 001: Set Index Request on Part Detect
+LD M0
+AND X3
+OUT M1 ; Index Request
+
+; Rung 002: Conveyor Run while indexing
+LD M1
+ANDN M2
+OUT Y0 ; Conveyor run
+; When X8 (index sensor) ON -> set M2 and reset Y0 (handled in next rung)
+
+; Rung 003: Index arrival detection
+LD X8
+OUT M2
+RST Y0
+
+; Rung 004: S2 seating
+LD M2
+AND X4
+OUT M3
+LD M3
+OUT Y2
+TON T0 K5 ; hold 5s (example)
+LD T0.DN
+OUT Y3 ; retract
+RST M3
+SET M1 ; request next index
+
+; Rung 005: Screw operation (simplified)
+LD M2
+AND IN_ZONE_S3
+OUT M4
+LD M4
+OUT Y6 ; start screwdriver
+TON T1 K10 ; timeout 10s
+LD X5 ; torque OK
+OUT M5 ; screw done
+RST Y6
+RST M4
+
+; Rung 006: Inspection
+LD M5
+SET M6 ; index to S4
+LD X6
+OUT M7 ; inspect ok
+ANDN M7
+OUT Y8 ; diverter if fail
+
+; Rung 100: E-Stop and Guard
+LD X2
+RST M0
+OUT Y9

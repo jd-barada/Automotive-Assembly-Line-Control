@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480">
+  <rect width="100%" height="100%" fill="#f4f4f8"/>
+  <text x="20" y="40" font-size="22" font-family="Arial" fill="#222">Main HMI - Assembly Line</text>
+  <rect x="20" y="60" width="200" height="60" rx="8" fill="#ffffff" stroke="#ccc"/>
+  <text x="40" y="100" font-size="16">START</text>
+  <rect x="240" y="60" width="200" height="60" rx="8" fill="#ffffff" stroke="#ccc"/>
+  <text x="260" y="100" font-size="16">STOP</text>
+  <g transform="translate(20,150)">
+    <rect x="0" y="0" width="760" height="120" rx="10" fill="#fff" stroke="#ddd"/>
+    <text x="10" y="25" font-size="16">Stations</text>
+    <circle cx="80" cy="70" r="18" fill="#ddd"/><text x="110" y="75" font-size="14">Load</text>
+    <circle cx="240" cy="70" r="18" fill="#ddd"/><text x="270" y="75" font-size="14">Seat (S2)</text>
+    <circle cx="400" cy="70" r="18" fill="#ddd"/><text x="430" y="75" font-size="14">Screw (S3)</text>
+    <circle cx="560" cy="70" r="18" fill="#ddd"/><text x="590" y="75" font-size="14">Inspect (S4)</text>
+  </g>
+  <text x="20" y="320" font-size="14">Part Counter: <tspan id="counter">000</tspan></text>
+  <text x="20" y="350" font-size="14">Last Alarm: <tspan id="alarm">None</tspan></text>
+</svg>
